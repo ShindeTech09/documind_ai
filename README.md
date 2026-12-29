@@ -91,6 +91,10 @@ From the project folder, double-click:
 start-documind.bat
 ```
 
+### Optional desktop launcher icon
+
+The project includes a custom 3D-inspired document, semantic-network, and vector-database icon in `assets\documind.ico` (Windows) and `assets\documind-icon.png` / `assets\documind-icon.svg` (preview and scalable source). Running `start-documind.bat` creates or updates a desktop shortcut with this icon; the shortcut points to the launcher in the current project folder.
+
 The launcher will:
 
 1. Create the Python virtual environment if missing

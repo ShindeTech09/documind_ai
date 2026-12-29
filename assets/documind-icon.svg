@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="tile" x1="62" y1="32" x2="462" y2="486" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#213F79"/>
+      <stop offset=".48" stop-color="#13284F"/>
+      <stop offset="1" stop-color="#0B142A"/>
+    </linearGradient>
+    <linearGradient id="tileShine" x1="105" y1="50" x2="359" y2="399" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6E9FFF" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#37D8D1" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="paperLeft" x1="129" y1="140" x2="252" y2="351" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FBFF"/>
+      <stop offset="1" stop-color="#B9D2FF"/>
+    </linearGradient>
+    <linearGradient id="paperRight" x1="251" y1="119" x2="391" y2="354" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D2E5FF"/>
+    </linearGradient>
+    <linearGradient id="pageEdge" x1="196" y1="341" x2="283" y2="390" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7FA8F8"/>
+      <stop offset="1" stop-color="#4674C9"/>
+    </linearGradient>
+    <linearGradient id="database" x1="173" y1="365" x2="337" y2="462" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#63E5CB"/>
+      <stop offset=".54" stop-color="#31B9B2"/>
+      <stop offset="1" stop-color="#177C91"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="182" y1="182" x2="338" y2="293" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5285F1"/>
+      <stop offset="1" stop-color="#20C8C5"/>
+    </linearGradient>
+    <filter id="shadow" x="75" y="58" width="366" height="439" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
+    <filter id="glow" x="153" y="153" width="211" height="161" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="116" fill="#060C19"/>
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#tile)"/>
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#tileShine)"/>
+  <path d="M66 103C89 62 124 43 171 36" stroke="#A8C6FF" stroke-opacity=".27" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="259" cy="407" rx="153" ry="38" fill="#48D8CF" fill-opacity=".26" filter="url(#shadow)"/>
+  <ellipse cx="256" cy="423" rx="116" ry="27" fill="#54D8C8" fill-opacity=".12"/>
+
+  <!-- Database pedestal -->
+  <path d="M148 373C148 353 196 337 256 337C316 337 364 353 364 373V422C364 442 316 458 256 458C196 458 148 442 148 422V373Z" fill="#155A70"/>
+  <path d="M148 373C148 353 196 337 256 337C316 337 364 353 364 373V422C364 442 316 458 256 458C196 458 148 442 148 422V373Z" fill="url(#database)"/>
+  <path d="M148 389C148 409 196 425 256 425C316 425 364 409 364 389" stroke="#B5FFF0" stroke-opacity=".78" stroke-width="7"/>
+  <path d="M148 414C148 434 196 450 256 450C316 450 364 434 364 414" stroke="#0B6478" stroke-opacity=".68" stroke-width="7"/>
+  <ellipse cx="256" cy="373" rx="108" ry="34" fill="#8CFFE6"/>
+  <ellipse cx="256" cy="373" rx="99" ry="27" fill="#236F83"/>
+  <ellipse cx="256" cy="371" rx="91" ry="20" fill="#36C7B9"/>
+
+  <!-- Floating open document -->
+  <path d="M112 144L250 106L250 342L112 382V144Z" fill="#547CCC"/>
+  <path d="M250 106L400 145V382L250 342V106Z" fill="#9CB8EC"/>
+  <path d="M112 136L250 96L250 331L112 372V136Z" fill="url(#paperLeft)"/>
+  <path d="M250 96L400 136V372L250 331V96Z" fill="url(#paperRight)"/>
+  <path d="M250 96V331" stroke="#7296D3" stroke-width="6"/>
+  <path d="M139 162L222 138M139 186L222 162M139 210L208 190" stroke="#89A8DF" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+  <path d="M279 141L365 164M279 165L365 188" stroke="#99B4E5" stroke-width="7" stroke-linecap="round" opacity=".75"/>
+  <path d="M112 372L250 331L400 372L262 413L112 372Z" fill="url(#pageEdge)"/>
+  <path d="M250 331L250 342L400 383V372L250 331Z" fill="#AFC9F2"/>
+
+  <!-- Semantic network / mind mark -->
+  <ellipse cx="255" cy="243" rx="82" ry="61" fill="#57D8D0" fill-opacity=".42" filter="url(#glow)"/>
+  <path d="M250 203C236 181 204 187 198 211C173 216 170 250 190 260C188 283 216 294 234 280L250 270V203Z" fill="url(#ink)"/>
+  <path d="M251 203C266 181 298 187 304 211C329 216 332 250 312 260C314 283 286 294 268 280L251 270V203Z" fill="url(#ink)"/>
+  <path d="M251 200V276M207 220L232 235L207 256M294 220L270 235L294 256M232 235H270M232 235L222 270M270 235L280 270" stroke="#E8FFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="207" cy="220" r="8" fill="#F2FFFF"/>
+  <circle cx="207" cy="256" r="8" fill="#F2FFFF"/>
+  <circle cx="294" cy="220" r="8" fill="#F2FFFF"/>
+  <circle cx="294" cy="256" r="8" fill="#F2FFFF"/>
+  <circle cx="251" cy="235" r="9" fill="#F2FFFF"/>
+  <circle cx="222" cy="270" r="7" fill="#F2FFFF"/>
+  <circle cx="280" cy="270" r="7" fill="#F2FFFF"/>
+  <path d="M332 91L339 108L356 115L339 122L332 139L325 122L308 115L325 108L332 91Z" fill="#B4FFF0"/>
+  <circle cx="157" cy="108" r="5" fill="#9EC4FF"/>
+</svg>
