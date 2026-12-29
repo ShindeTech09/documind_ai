@@ -1,59 +1,356 @@
-# DocuMind AI v2 - local-first document intelligence
+# DocuMind AI
 
-Standalone replacement project, not an in-place migration. **Back up your original project and SQLite database before switching.** Uses `storage/documind_v2.db` so existing `documind.db` is not modified.
+### A private, local-first RAG workspace for documents and webpages
 
-## Supported inputs
-- PDF (native text, scanned pages, embedded images, Tesseract OCR and Ollama vision)
-- DOCX paragraphs and tables; XLSX cell values
-- TXT, MD, CSV, JSON, HTML
-- PNG, JPG, WEBP (OCR + visual description)
-- Public HTTPS HTML webpages (main article text approximation)
+DocuMind turns PDFs, Office files, images, text files, and public webpages into searchable knowledge. It extracts content locally, creates semantic embeddings through Ollama, and provides source-grounded answers in a single chat interface.
 
-Not included: PPTX, EPUB, audio, video, handwriting-specialized models, JavaScript-rendered pages, image extraction from DOCX, vector diagram interpretation beyond page raster fallback, or fully reliable layout reconstruction. Visual captions may hallucinate. OCR may duplicate native text on mixed pages. RAG uses Ollama embeddings and cosine similarity over document chunks.
+**One URL:** `http://localhost:8000`
 
-## Setup on Windows PowerShell
+---
 
-## One-click launch on Windows
+## Why DocuMind
 
-Double-click `start-documind.bat` from the project folder. It builds the static Next.js UI, starts FastAPI on port 8000, and opens the complete application at `http://localhost:8000`.
+- **Local RAG:** Meaning-based retrieval with Ollama embeddings and SQLite-native vector search
+- **Chat-first experience:** Ask questions without exposing raw extraction output
+- **Live processing:** Background indexing with stage-by-stage progress
+- **Document intelligence:** Native text, OCR, embedded images, and visual descriptions
+- **Source citations:** Answers include the document and page used as supporting context
+- **Local storage:** Documents, pages, chunks, and embeddings remain in SQLite
+- **Unified deployment:** FastAPI serves both the API and the exported Next.js interface
+
+## Safe, Private, On-Device Processing
+
+DocuMind is designed for **on-device document processing**. Uploaded files are handled on your own computer: PDF extraction, OCR, visual understanding, embeddings, indexing, and chat context generation run locally through your FastAPI backend and Ollama.
+
+**Your documents stay safe and on your device.** With Ollama running locally, DocuMind does not require sending your uploaded files or private chat content to an external AI service. No cloud upload is involved.
+
+An internet connection is only needed when:
+
+- Installing software or dependencies
+- Downloading Ollama models
+- Explicitly adding a public HTTPS webpage
+
+After setup, local document chat can operate without cloud connectivity. Keep Ollama and the application running on your computer, and avoid exposing the backend to the public internet.
+
+---
+
+## Supported Sources
+
+| Source | Processing |
+|---|---|
+| PDF | Native text, OCR, embedded images, and page raster fallback |
+| DOCX | Paragraphs and tables |
+| XLSX | Worksheet cells and values |
+| TXT / Markdown / CSV / JSON | UTF-8 text ingestion |
+| HTML / HTM | HTML text extraction |
+| PNG / JPG / WEBP | Tesseract OCR and optional Ollama vision |
+| Public HTTPS webpages | Main visible text without scripts or navigation |
+
+PPTX, EPUB, audio, video, handwriting-specialized models, JavaScript-rendered webpages, DOCX image extraction, and fully reliable complex-layout reconstruction are not supported.
+
+OCR may duplicate native text on mixed PDF pages. Vision descriptions can contain hallucinations. Treat generated answers and citations as supporting context, not guaranteed proof.
+
+---
+
+## Fastest Setup: One-Click Windows
+
+### 1. Install prerequisites
+
+Install these applications once:
+
+1. **Python 3.14**
+2. **Node.js 20 or newer**
+3. **Ollama**
+4. **Tesseract OCR**
+
+Confirm the command-line tools:
 
 ```powershell
-cd backend
-py -3.14 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-cd ..
+py -3.14 --version
+node --version
+npm --version
+ollama --version
+tesseract --version
+```
+
+### 2. Download the Ollama models
+
+```powershell
 ollama pull gemma3:4b
 ollama pull nomic-embed-text
-# Ensure Tesseract is installed and tesseract --version works
-python -m uvicorn backend.app.main:app --reload --port 8000
 ```
 
-Second terminal:
+- `gemma3:4b` generates chat answers and optional image descriptions
+- `nomic-embed-text` converts document chunks and questions into embeddings
+
+### 3. Launch DocuMind
+
+From the project folder, double-click:
+
+```text
+start-documind.bat
+```
+
+The launcher will:
+
+1. Create the Python virtual environment if missing
+2. Install backend and frontend dependencies if missing
+3. Build the static Next.js interface
+4. Pull the embedding model if Ollama is available
+5. Start FastAPI
+6. Open `http://localhost:8000`
+
+No separate frontend terminal is required.
+
+---
+
+## Manual Setup
+
+Use this method when you want direct control over every setup step.
+
+### 1. Open the project
+
+```powershell
+cd C:\Users\pawan\Projects\documind-ai-complete
+```
+
+### 2. Create the backend environment
+
+```powershell
+py -3.14 -m venv backend\.venv
+backend\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r backend\requirements.txt
+```
+
+If PowerShell blocks script activation:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+backend\.venv\Scripts\Activate.ps1
+```
+
+### 3. Install the models
+
+```powershell
+ollama pull gemma3:4b
+ollama pull nomic-embed-text
+```
+
+### 4. Build the interface
+
 ```powershell
 cd frontend
-Copy-Item .env.local.example .env.local
 npm install
-npm run dev
+npm run build
+cd ..
 ```
 
-Open http://localhost:3000 or http://localhost:8000/docs.
+### 5. Start FastAPI
 
-Environment variables: `OLLAMA_URL`, `VISION_MODEL`, `CHAT_MODEL`. Model must support images for vision. Ollama runs natively on Windows, not Docker.
+```powershell
+backend\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --reload --port 8000
+```
 
-## Important limitations / safety
-- Development-only: no login, rate limits, queue, malware scanning or production hardening.
-- Upload limit 20 MB; page cap 1000; embedded images capped at 8 per PDF page. Large PDFs can take substantial CPU/GPU time; OCR and vision run synchronously.
-- Web URLs: HTTPS only, no redirects, public DNS precheck, 2 MB HTML limit. **Not fully SSRF-safe**: DNS rebinding remains possible; do not expose URL ingestion to untrusted users or public internet without network-level egress controls / DNS pinning.
-- Never expose the backend publicly as-is. Review any document before trusting generated descriptions.
-- DB schema differs from previous DocuMind; no automatic migration of old `documind.db` or its PDF records.
-- PDF text, OCR, and visual descriptions persist separately per page; images themselves persist only in original uploaded file.
-- Search uses Ollama embeddings and cosine similarity over stored document chunks. Citations refer to the source document and page.
+Open:
 
-## API
-`POST /api/documents/upload`, `POST /api/documents/web`, `GET /api/documents`, `GET /api/documents/{id}`, `GET /api/documents/{id}/pages`, `DELETE /api/documents/{id}`, `GET /api/search?q=...`, `POST /api/chat`.
+```text
+http://localhost:8000
+```
 
-## References
-- https://docs.ollama.com/capabilities/vision
-- https://pymupdf.readthedocs.io/en/latest/app1.html
-- https://fastapi.tiangolo.com/tutorial/request-files/
+API documentation:
+
+```text
+http://localhost:8000/docs
+```
+
+---
+
+## How RAG Works
+
+1. A document or webpage is uploaded.
+2. DocuMind extracts native text or OCR output.
+3. Optional vision processing describes images.
+4. Text is split into overlapping chunks.
+5. Ollama converts each chunk into a semantic embedding.
+6. Chunks are stored with the document ID and page number in SQLite.
+7. A question is converted into an embedding.
+8. The most similar chunks are retrieved by native SQLite vector search.
+9. Gemma receives the question and retrieved context.
+10. The answer streams back with document and page references.
+
+The raw extraction output is not displayed in the chat interface.
+
+---
+
+## First Use
+
+1. Open `http://localhost:8000`.
+2. Add a document with the **Add document** control or drag it into the upload area.
+3. Wait for the processing stages to complete.
+4. Ask a question in the chat composer.
+5. Review the source cards attached to the answer.
+
+To index a webpage, enter a URL such as:
+
+```text
+example.com
+https://example.com/article
+```
+
+Only public HTTPS webpages are accepted.
+
+---
+
+## Configuration
+
+Environment variables can be configured through PowerShell or a process environment:
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `OLLAMA_URL` | `http://127.0.0.1:11434` | Ollama server |
+| `VISION_MODEL` | `gemma3:4b` | Image description model |
+| `CHAT_MODEL` | `gemma3:4b` | Chat answer model |
+| `EMBEDDING_MODEL` | `nomic-embed-text` | Semantic embedding model |
+
+Example:
+
+```powershell
+$env:OLLAMA_URL="http://127.0.0.1:11434"
+$env:CHAT_MODEL="gemma3:4b"
+$env:EMBEDDING_MODEL="nomic-embed-text"
+```
+
+The chat model can be replaced with another Ollama chat model. The vision model must support image inputs.
+
+---
+
+## Storage and Files
+
+| Location | Contents |
+|---|---|
+| `storage/documind_v2.db` | Documents, pages, chunks, JSON embeddings, and the `sqlite-vec` vector index |
+| `storage/uploads` | Original uploaded files |
+| `frontend/out` | Static frontend served by FastAPI |
+| `backend/.venv` | Python environment |
+
+The database is separate from older `documind.db` data. No automatic migration is performed.
+
+For a clean restart:
+
+1. Back up `storage/documind_v2.db`.
+2. Stop the application.
+3. Remove only `storage/documind_v2.db` and `storage/uploads`.
+4. Restart DocuMind.
+
+---
+
+## API Overview
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| `GET` | `/api/health` | Health check |
+| `POST` | `/api/documents/upload` | Upload and index a document |
+| `POST` | `/api/documents/web` | Fetch and index an HTTPS webpage |
+| `GET` | `/api/documents` | List indexed documents |
+| `GET` | `/api/documents/{id}` | Document metadata |
+| `DELETE` | `/api/documents/{id}` | Delete a document |
+| `GET` | `/api/jobs/{id}/events` | Stream indexing progress |
+| `GET` | `/api/search?q=...` | Semantic retrieval |
+| `POST` | `/api/chat/stream` | Stream an RAG answer |
+
+Interactive API documentation is available at `/docs`.
+
+---
+
+## Troubleshooting
+
+### Port 8000 is already in use
+
+Stop the existing Python server:
+
+```powershell
+Get-NetTCPConnection -LocalPort 8000 -State Listen |
+  Select-Object -ExpandProperty OwningProcess
+Stop-Process -Id <PID> -Force
+```
+
+Then start DocuMind again.
+
+### Ollama is unavailable
+
+Confirm Ollama is running:
+
+```powershell
+ollama list
+curl.exe http://127.0.0.1:11434/api/tags
+```
+
+Pull missing models:
+
+```powershell
+ollama pull gemma3:4b
+ollama pull nomic-embed-text
+```
+
+### Tesseract is not recognized
+
+Install Tesseract and verify:
+
+```powershell
+tesseract --version
+```
+
+Restart the terminal after installation so the updated `PATH` is loaded.
+
+### Webpage returns 422
+
+Check that the URL:
+
+- Uses HTTPS
+- Points to a public host
+- Does not redirect
+- Does not require authentication
+- Returns HTML rather than an API or login page
+
+### Frontend appears old
+
+Rebuild and restart:
+
+```powershell
+cd frontend
+npm run build
+cd ..
+backend\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --reload --port 8000
+```
+
+---
+
+## Limits and Security
+
+DocuMind is designed for local development, not unauthenticated public deployment.
+
+- Upload limit: 20 MB
+- PDF page limit: 1,000 pages
+- Embedded PDF image limit: 8 images per page
+- Webpage size limit: 2 MB
+- Webpage text extraction limit: 200,000 characters
+- No login or user isolation
+- No malware scanning
+- No production rate limiting or queue
+- Web ingestion has DNS rebinding risk
+
+Do not expose the backend directly to the internet. Use network controls and authentication if deploying beyond a trusted local environment.
+
+---
+
+## Technology
+
+- **FastAPI** - API, file handling, streaming, and static UI hosting
+- **Next.js** - Exported chat interface
+- **SQLite + sqlite-vec** - Documents and native vector RAG index
+- **SQLAlchemy** - Database models
+- **Ollama** - Chat and embeddings
+- **PyMuPDF** - PDF extraction
+- **Tesseract** - OCR
+- **Beautiful Soup** - Webpage text extraction

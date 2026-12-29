@@ -29,7 +29,8 @@ if errorlevel 1 (
 
 where ollama >nul 2>&1
 if not errorlevel 1 (
-    echo Checking Ollama embedding model...
+    echo Checking Ollama chat and embedding models...
+    ollama pull gemma3:4b
     ollama pull nomic-embed-text
 )
 
