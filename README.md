@@ -1,12 +1,28 @@
-# DocuMind AI
+<div align="center">
 
-### A private, local-first RAG workspace for documents and webpages
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/documind-icon.png">
+  <img src="assets/documind-animated-banner.svg" alt="DocuMind AI - private local RAG pipeline" width="100%">
+</picture>
 
-DocuMind turns PDFs, Office files, images, text files, and public webpages into searchable knowledge. It extracts content locally, creates semantic embeddings through Ollama, and provides source-grounded answers in a single chat interface.
+# **DocuMind AI**
 
-**One URL:** `http://localhost:8000`
+### *Turn documents into answers — privately, locally, and with sources.*
 
----
+[![Local-first](https://img.shields.io/badge/LOCAL-FIRST-63E6C8?style=for-the-badge&labelColor=10284A)](https://ollama.com)
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
+[![Next.js](https://img.shields.io/badge/Next.js-111111?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org)
+[![Ollama](https://img.shields.io/badge/Ollama-6E9FFF?style=for-the-badge&labelColor=10284A)](https://ollama.com)
+
+**Open the workspace:** <http://localhost:8000>
+
+</div>
+
+> DocuMind turns PDFs, Office files, images, text files, and public webpages into searchable knowledge. It extracts content locally, creates semantic embeddings through Ollama, and streams source-grounded answers in one chat interface.
+
+<p align="center">
+  <img src="assets/documind-icon.png" alt="DocuMind app icon" width="140">
+</p>
 
 ## Why DocuMind
 
@@ -172,18 +188,31 @@ http://localhost:8000/docs
 
 ## How RAG Works
 
-1. A document or webpage is uploaded.
-2. DocuMind extracts native text or OCR output.
-3. Optional vision processing describes images.
-4. Text is split into overlapping chunks.
-5. Ollama converts each chunk into a semantic embedding.
-6. Chunks are stored with the document ID and page number in SQLite.
-7. A question is converted into an embedding.
-8. The most similar chunks are retrieved by native SQLite vector search.
-9. Gemma receives the question and retrieved context.
-10. The answer streams back with document and page references.
+<div align="center">
 
-The raw extraction output is not displayed in the chat interface.
+```text
+┌──────────────┐      ┌──────────────┐      ┌──────────────┐      ┌──────────────┐
+│   1  UPLOAD  │ ───> │ 2  EXTRACT   │ ───> │ 3  EMBED     │ ───> │ 4  RETRIEVE  │
+│ PDF • DOCX   │      │ Text • OCR   │      │ Ollama vectors│     │ SQLite • vec │
+└──────────────┘      └──────────────┘      └──────────────┘      └──────┬───────┘
+                                                                           │
+                                                                           v
+                                                                   ┌──────────────┐
+                                                                   │ 5  ANSWER    │
+                                                                   │ Chat • Cite  │
+                                                                   └──────────────┘
+```
+
+</div>
+
+1. A document or webpage enters the upload pipeline.
+2. DocuMind extracts native text or OCR output and optionally describes images.
+3. Text is split into overlapping chunks and converted into embeddings.
+4. Chunk, document, and page metadata are indexed in SQLite.
+5. A question is embedded; similar chunks are retrieved and passed to Gemma.
+6. The answer streams back with the supporting document and page references.
+
+> The raw extraction output stays behind the chat interface.
 
 ---
 

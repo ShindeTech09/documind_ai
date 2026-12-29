@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="390" viewBox="0 0 1200 390" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="390" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#07111F"/>
+      <stop offset=".55" stop-color="#10284A"/>
+      <stop offset="1" stop-color="#081A2C"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="220" y2="220" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#17385F"/>
+      <stop offset="1" stop-color="#0B1B32"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#63E6C8"/>
+      <stop offset="1" stop-color="#6E9FFF"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="390" rx="28" fill="url(#bg)"/>
+  <circle cx="1020" cy="85" r="220" fill="#2769A8" opacity=".11">
+    <animate attributeName="r" values="205;225;205" dur="8s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="110" cy="340" r="170" fill="#31CDB3" opacity=".07">
+    <animate attributeName="r" values="150;185;150" dur="10s" repeatCount="indefinite"/>
+  </circle>
+
+  <g opacity=".15" stroke="#A8C6FF">
+    <path d="M0 78H1200M0 156H1200M0 234H1200M0 312H1200"/>
+    <path d="M150 0V390M300 0V390M450 0V390M600 0V390M750 0V390M900 0V390M1050 0V390"/>
+  </g>
+
+  <g transform="translate(72 62)">
+    <rect width="300" height="266" rx="24" fill="url(#card)" stroke="#77A7FF" stroke-opacity=".35"/>
+    <text x="150" y="46" text-anchor="middle" fill="#EAF2FF" font-family="Segoe UI,Arial" font-size="24" font-weight="700">Your Knowledge</text>
+
+    <g fill="#F6F9FF">
+      <rect x="62" y="78" width="176" height="16" rx="8" opacity=".9"/>
+      <rect x="62" y="108" width="138" height="10" rx="5" opacity=".55"/>
+      <rect x="62" y="132" width="154" height="10" rx="5" opacity=".55"/>
+      <rect x="62" y="156" width="112" height="10" rx="5" opacity=".55"/>
+    </g>
+    <g fill="#63E6C8">
+      <rect x="62" y="196" width="54" height="24" rx="12">
+        <animate attributeName="opacity" values=".35;1;.35" dur="3s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="124" y="196" width="54" height="24" rx="12" opacity=".75"/>
+      <rect x="186" y="196" width="54" height="24" rx="12" opacity=".45"/>
+    </g>
+    <text x="150" y="235" text-anchor="middle" fill="#91A8C9" font-family="Segoe UI,Arial" font-size="13">PDF  •  DOCX  •  WEB  •  OCR</text>
+  </g>
+
+  <g transform="translate(448 62)">
+    <rect width="304" height="266" rx="24" fill="url(#card)" stroke="#63E6C8" stroke-opacity=".45"/>
+    <text x="152" y="46" text-anchor="middle" fill="#EAF2FF" font-family="Segoe UI,Arial" font-size="24" font-weight="700">Local RAG Engine</text>
+    <g stroke="#9EC4FF" stroke-width="3" opacity=".9">
+      <path d="M152 92L88 144M152 92L216 144M88 144L152 196M216 144L152 196"/>
+    </g>
+    <g fill="#63E6C8" filter="url(#glow)">
+      <circle cx="152" cy="92" r="13"/>
+      <circle cx="88" cy="144" r="11"/>
+      <circle cx="216" cy="144" r="11"/>
+      <circle cx="152" cy="196" r="13"/>
+    </g>
+    <circle cx="152" cy="144" r="18" fill="#6E9FFF">
+      <animate attributeName="r" values="14;21;14" dur="2.2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="152" y="148" text-anchor="middle" fill="#081526" font-family="Segoe UI,Arial" font-size="12" font-weight="700">RAG</text>
+    <text x="152" y="235" text-anchor="middle" fill="#91A8C9" font-family="Segoe UI,Arial" font-size="13">Ollama  •  SQLite  •  Vector Search</text>
+  </g>
+
+  <g transform="translate(828 62)">
+    <rect width="300" height="266" rx="24" fill="url(#card)" stroke="#77A7FF" stroke-opacity=".35"/>
+    <text x="150" y="46" text-anchor="middle" fill="#EAF2FF" font-family="Segoe UI,Arial" font-size="24" font-weight="700">Grounded Answer</text>
+    <g fill="#EDF4FF">
+      <rect x="42" y="82" width="216" height="48" rx="14" opacity=".95"/>
+      <rect x="42" y="142" width="216" height="48" rx="14" opacity=".28"/>
+    </g>
+    <text x="58" y="111" fill="#274364" font-family="Segoe UI,Arial" font-size="14">Ask a question...</text>
+    <text x="58" y="171" fill="#DDE8F8" font-family="Segoe UI,Arial" font-size="13">Source-grounded response</text>
+    <circle cx="235" cy="166" r="5" fill="#63E6C8">
+      <animate attributeName="opacity" values=".2;1;.2" dur="1.2s" repeatCount="indefinite"/>
+    </circle>
+    <g>
+      <rect x="42" y="210" width="216" height="28" rx="14" fill="#173F61"/>
+      <text x="150" y="229" text-anchor="middle" fill="#63E6C8" font-family="Segoe UI,Arial" font-size="12">Cited sources included</text>
+    </g>
+  </g>
+
+  <g filter="url(#glow)">
+    <circle r="7" fill="#63E6C8">
+      <animateMotion dur="4s" repeatCount="indefinite" path="M372 196 C410 196 410 196 448 196"/>
+    </circle>
+    <circle r="7" fill="#6E9FFF">
+      <animateMotion dur="4s" begin="2s" repeatCount="indefinite" path="M752 196 C790 196 790 196 828 196"/>
+    </circle>
+  </g>
+
+  <g transform="translate(72 351)">
+    <rect width="1056" height="1" rx="1" fill="#91A8C9" opacity=".25"/>
+    <text x="528" y="24" text-anchor="middle" fill="#91A8C9" font-family="Segoe UI,Arial" font-size="13" letter-spacing="3">PRIVATE  •  LOCAL-FIRST  •  SOURCE-GROUNDED</text>
+  </g>
+</svg>
